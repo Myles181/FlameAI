@@ -1,0 +1,51 @@
+/* ── Grid background ── */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 52px 52px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.grid-fade {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, transparent 30%, var(--bg) 75%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Global cursor glow — covers full page ── */
+.cursor-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  /* 
+    The radial gradient is set inline from JS so it tracks the mouse.
+    The transition below gives a very subtle lag for a "light diffusing" feel.
+  */
+  transition: background 80ms linear;
+  mix-blend-mode: screen;
+}
+
+/* ── App wrapper ── */
+.app {
+  position: relative;
+  z-index: 3;
+  min-height: 100vh;
+}
+
+/* ── Page container ── */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+@media (max-width: 600px) {
+  .page { padding: 0 20px; }
+}

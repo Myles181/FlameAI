@@ -1,0 +1,167 @@
+/* Shared section label */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.section-label span {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Token section ── */
+.token-section {
+  padding: 64px 0 56px;
+}
+
+/* ── Token grid ── */
+.tokens-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+/* ── Token card ── */
+.token-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 16px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.token-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+}
+
+.token-card--hot::before  { background: var(--red); }
+.token-card--stable::before { background: var(--silver); }
+
+.token-card:hover {
+  border-color: var(--border-hover);
+  background: var(--surface-2);
+  transform: translateY(-2px);
+}
+
+/* ── Token badge ── */
+.token-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  margin-bottom: 14px;
+  display: inline-block;
+}
+
+.token-badge--hot    { background: rgba(224,82,82,0.12);   color: var(--red); }
+.token-badge--stable { background: var(--silver-dim);       color: var(--silver); }
+
+/* ── Token info ── */
+.token-symbol {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.4px;
+  margin-bottom: 2px;
+}
+
+.token-name {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  letter-spacing: 0.02em;
+}
+
+.token-price {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.token-change {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.token-change--up   { color: var(--green); }
+.token-change--down { color: var(--red); }
+
+.token-vol {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Token actions ── */
+.token-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.token-btn {
+  flex: 1;
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 7px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.04em;
+}
+
+.token-btn--analyze {
+  background: transparent;
+  border: 1px solid var(--border-hover);
+  color: var(--text);
+}
+
+.token-btn--analyze:hover {
+  border-color: var(--silver);
+  color: var(--silver-bright);
+}
+
+.token-btn--ape {
+  background: var(--silver);
+  border: none;
+  color: #080809;
+  font-weight: 700;
+}
+
+.token-btn--ape:hover { opacity: 0.85; }
+
+@media (max-width: 900px) {
+  .tokens-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .tokens-grid { grid-template-columns: repeat(2, 1fr); }
+}
